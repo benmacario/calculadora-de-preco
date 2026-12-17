@@ -6,9 +6,21 @@ O usuário tem a palavra final. O PM/CEO responde pelo produto e o Tech Lead pel
 
 A sessão principal coordena os agentes de .codex/agents/ por etapa. Acione apenas os papéis necessários. Encaminhe mensagens quando o contato direto for indisponível. Se faltar um responsável, mantenha a aprovação pendente. Nunca atribua a outro papel uma decisão que ele não tomou.
 
-Se o ambiente não listar os perfis personalizados, leia .codex/agents/<papel>.toml e repasse developer_instructions ao subagente genérico com o nome do papel, o escopo e a referência da tarefa. Use um subagente distinto por papel e reutilize-o nas próximas etapas.
-
 O PM/CEO e o especialista em precificação podem conversar diretamente. Qualquer um dos dois pode iniciar a conversa para esclarecer dúvidas sobre cálculos, premissas ou objetivos comerciais. Se surgir uma proposta de mudança de regra, encaminhem um resumo ao Tech Lead para a decisão conjunta com o PM/CEO.
+
+## Modelos e contexto
+
+A coordenação escolhe o perfil antes de delegar. Cada arquivo em `.codex/agents/` fixa `model` e `model_reasoning_effort`. Consulte só o perfil necessário. A escolha do modelo não altera autoridade, independência do QA ou aprovações.
+
+1. **Trabalho simples.** Para textos, documentação e ajustes mecânicos sem decisão técnica, use `gpt-6-luna` com esforço `low` se precisar delegar. Reserve revisões e decisões para os responsáveis.
+2. **Trabalho normal.** Use o perfil do papel. Sol atende desenvolvimento, produto, testes e precificação. Terra atende UI/UX. Astra fica com o Tech Lead para arquitetura, decisões complexas e revisão de PR.
+3. **Escalonamento.** Se houver um bloqueio concreto, envie ao Tech Lead uma linha com a tentativa, evidência, risco e modelo solicitado. Com autorização registrada, passe de Luna ao perfil do papel ou encaminhe apenas a questão crítica ao Tech Lead em Astra. Retome o perfil habitual ao resolver. Não promova a equipe inteira.
+
+Inicie cada papel com contexto independente (`fork_turns="none"` quando disponível). Envie objetivo, escopo, critérios, caminhos e decisões relevantes. Evite transcrições, arquivos inteiros e logs extensos. Reutilize o mesmo agente apenas para o mesmo papel, configuração e tarefa.
+
+Se o perfil não aparecer no ambiente, use um agente genérico com as instruções do papel, passando explicitamente `model` e `reasoning_effort` conforme o TOML. Para Luna, use também o genérico com os valores da etapa simples, pois o modelo fixado no perfil nativo prevalece. Se a sessão não permitir a seleção, informe a limitação antes de delegar com um modelo mais caro. Não presuma que um agente já aberto mudou de modelo.
+
+## Mensagens
 
 Use em geral até quatro linhas por mensagem.
 
