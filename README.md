@@ -28,3 +28,9 @@ A loja precisa destinar 20% das vendas aos fixos. Com taxas e lucro, restam 60% 
 Importe este repositório na Vercel, mantenha a raiz e o framework TanStack Start definido em vercel.json. Use Node 24 e a detecção de pnpm pelo lockfile. O plugin Nitro gera a saída da plataforma. Para verificar localmente, rode `NITRO_PRESET=vercel pnpm build`. Nenhuma variável de produção é necessária.
 
 O [guia do projeto](AGENTS.md) contém os comandos originais do CLI e Intent. O CLI incluiu páginas de exemplo, removidas para deixar apenas a calculadora. A pesquisa externa de preços fica para uma etapa futura.
+
+## Histórico local
+
+Abra o botão de histórico no cabeçalho para consultar até 30 cálculos válidos distintos neste navegador. O rascunho é salvo a cada edição. O histórico registra o cálculo após um segundo sem digitar, ao abrir a lista ou ao trocar de cenário. Restaurar recupera também as taxas e os custos fixos daquele cálculo.
+
+**Limpar produto** mantém as abas Variáveis e Fixos, incluindo o faturamento previsto. **Limpar tudo** zera o formulário. As duas ações preservam o histórico, que é compartilhado por quem usa o mesmo perfil do navegador.

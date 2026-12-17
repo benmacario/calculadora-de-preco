@@ -34,8 +34,7 @@ summary:focus-visible {
 }
 button svg,
 .caption svg,
-.hint svg,
-.status svg {
+.hint svg {
   width: 18px;
   height: 18px;
   flex: none;
@@ -50,8 +49,6 @@ header {
 }
 .bar,
 .brand,
-.status,
-.heading,
 .caption,
 .contribution,
 .actions {
@@ -78,16 +75,6 @@ header {
   border-radius: 12px;
   transform: rotate(-7deg);
 }
-.status {
-  margin-left: auto;
-  gap: 7px;
-  font-weight: 550;
-  font-size: 13px;
-  color: var(--muted);
-}
-.status svg {
-  color: #14816c;
-}
 .help {
   border-left: 1px solid var(--line);
   padding-left: 24px;
@@ -95,31 +82,7 @@ header {
 }
 section {
   width: min(660px, 60%);
-  padding: 46px 0 65px;
-}
-.heading {
-  justify-content: space-between;
-  gap: 8px;
-}
-h1 {
-  font-weight: 800;
-  font-size: clamp(26px, 2.5vw, 34px);
-  letter-spacing: -1.35px;
-  line-height: 1.25;
-}
-.clear {
-  color: #686480;
-  font-size: 13px;
-  padding: 8px 0;
-}
-.clear svg {
-  width: 16px;
-}
-.subtitle {
-  color: var(--muted);
-  font-size: 15px;
-  margin: 9px 0 25px;
-  font-weight: 500;
+  padding: 32px 0 55px;
 }
 form {
   background: white;
@@ -421,24 +384,8 @@ dialog p {
   .help span {
     display: none;
   }
-  .status {
-    font-size: 11px;
-    gap: 4px;
-  }
   section {
     padding: 29px 0;
-  }
-  h1 {
-    font-size: clamp(20px, 5.9vw, 28px);
-    letter-spacing: -0.8px;
-  }
-  .clear {
-    font-size: 12px;
-    gap: 5px;
-  }
-  .subtitle {
-    font-size: 14px;
-    margin: 5px 0 18px;
   }
   .tabs {
     padding: 0 6px;
@@ -509,8 +456,26 @@ dialog p {
   .fields {
     grid-template-columns: 1fr;
   }
-  .tabs svg,
-  .status svg {
+  .tabs svg {
     display: none;
   }
+}
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 10px clamp(16px, 3vw, 30px);
+  background: #fcfbff;
+}
+.form-footer button {
+  min-height: 40px;
+  color: var(--purple);
+  font-size: 13px;
+}
+.form-footer button:last-child {
+  color: var(--muted);
+}
+.form-footer button:hover {
+  text-decoration: underline;
 }
