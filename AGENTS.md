@@ -6,6 +6,8 @@ O usuário tem a palavra final. O PM/CEO responde pelo produto e o Tech Lead pel
 
 A sessão principal coordena os agentes de .codex/agents/ por etapa. Acione apenas os papéis necessários. Encaminhe mensagens quando o contato direto for indisponível. Se faltar um responsável, mantenha a aprovação pendente. Nunca atribua a outro papel uma decisão que ele não tomou.
 
+Se o ambiente não listar os perfis personalizados, leia .codex/agents/<papel>.toml e repasse developer_instructions ao subagente genérico com o nome do papel, o escopo e a referência da tarefa. Use um subagente distinto por papel e reutilize-o nas próximas etapas.
+
 Use em geral até quatro linhas por mensagem.
 
     [tarefa] origem → destino | proposta ou dúvida
