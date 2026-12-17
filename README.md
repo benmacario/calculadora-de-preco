@@ -31,6 +31,6 @@ O [guia do projeto](AGENTS.md) contém os comandos originais do CLI e Intent. O 
 
 ## Histórico local
 
-Abra o botão de histórico no cabeçalho para consultar até 30 cálculos válidos distintos neste navegador. O rascunho é salvo a cada edição. O histórico registra o cálculo após um segundo sem digitar, ao abrir a lista ou ao trocar de cenário. Restaurar recupera também as taxas e os custos fixos daquele cálculo.
+Abra o botão de histórico no cabeçalho para consultar até 30 cálculos válidos distintos neste navegador. O rascunho é salvo a cada edição. O histórico registra o cálculo válido somente ao confirmar uma limpeza. Restaurar substitui o rascunho sem arquivá-lo. Para aproveitar despesas de um cálculo antigo, restaure-o e use **Limpar produto**.
 
 **Limpar produto** mantém as abas Variáveis e Fixos, incluindo o faturamento previsto. **Limpar tudo** zera o formulário. As duas ações preservam o histórico, que é compartilhado por quem usa o mesmo perfil do navegador.

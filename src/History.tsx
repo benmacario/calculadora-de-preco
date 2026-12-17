@@ -9,11 +9,10 @@ const date = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "
 type HistoryProps = {
   items: Snapshot[];
   failed: boolean;
-  flush: () => void;
   restore: (draft: Draft) => void;
 };
 
-export function History({ items, failed, flush, restore }: HistoryProps) {
+export function History({ items, failed, restore }: HistoryProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const status = failed ? "Não foi possível salvar" : "Salvo neste dispositivo";
   return (
@@ -25,7 +24,6 @@ export function History({ items, failed, flush, restore }: HistoryProps) {
         aria-label={`Histórico • ${status}`}
         data-failed={failed}
         onClick={() => {
-          flush();
           dialog.current?.showModal();
           dialog.current?.querySelector("ul")?.scrollTo(0, 0);
         }}
@@ -51,13 +49,21 @@ export function History({ items, failed, flush, restore }: HistoryProps) {
             alterações.
           </p>
         )}
+        <p>
+          Só salvamos um cálculo válido no histórico quando você confirma a limpeza. Este
+          dispositivo guarda até 30 cálculos distintos.
+        </p>
         {items.length === 0 ? (
           <p>
-            Seus últimos 30 cálculos aparecerão aqui assim que você tiver um preço de venda válido.
+            Histórico vazio. Use “Limpar produto” para começar outro cálculo com as mesmas taxas e
+            custos fixos.
           </p>
         ) : (
           <>
-            <p>Guardamos até 30 cálculos neste dispositivo. Selecione um para restaurar.</p>
+            <p>
+              Selecione um cálculo para restaurar. Ele substituirá o rascunho atual sem arquivá-lo.
+              Para reaproveitar as taxas e os custos fixos, use “Limpar produto” após restaurar.
+            </p>
             <ul>
               {items.map(({ draft, time, price }) => (
                 <li key={time}>
