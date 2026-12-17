@@ -6,6 +6,8 @@ O usuário tem a palavra final. O PM/CEO responde pelo produto e o Tech Lead pel
 
 A sessão principal coordena os agentes de .codex/agents/ por etapa. Acione apenas os papéis necessários. Encaminhe mensagens quando o contato direto for indisponível. Se faltar um responsável, mantenha a aprovação pendente. Nunca atribua a outro papel uma decisão que ele não tomou.
 
+O PM/CEO e o especialista em precificação podem conversar diretamente. Qualquer um dos dois pode iniciar a conversa para esclarecer dúvidas sobre cálculos, premissas ou objetivos comerciais. Se surgir uma proposta de mudança de regra, encaminhem um resumo ao Tech Lead para a decisão conjunta com o PM/CEO.
+
 ## Modelos e contexto
 
 A coordenação escolhe o perfil antes de delegar. Cada arquivo em `.codex/agents/` fixa `model` e `model_reasoning_effort`. Consulte só o perfil necessário. A escolha do modelo não altera autoridade, independência do QA ou aprovações.
