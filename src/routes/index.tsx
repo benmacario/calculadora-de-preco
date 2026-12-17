@@ -2,7 +2,6 @@ import { useForm } from "@tanstack/react-form";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Box,
-  CheckCheck,
   CircleHelp,
   Info,
   Percent,
@@ -14,9 +13,11 @@ import {
   X,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { History } from "../History";
+import { clearProduct } from "../historyData";
 import { type Charge, type Draft, emptyDraft, valid } from "../pricing";
 import { Summary } from "../Summary";
-import { useDraft } from "../storage";
+import { useDraft, useHistory } from "../storage";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -31,19 +32,31 @@ const tabs = [
 function App() {
   const { data, isPending } = useDraft();
   if (isPending) return <p role="status">Carregando dados locais…</p>;
-  return <Calculator initial={data?.initial ?? emptyDraft} save={data?.save} />;
+  return <Calculator store={data} />;
 }
-
-function Calculator({ initial, save }: { initial: Draft; save?: (v: Draft) => Promise<void> }) {
+function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
+  const initial = store?.initial ?? emptyDraft;
   const [active, setActive] = useState(0);
-  const [failed, setFailed] = useState(!save);
+  const { failed, items, persist, flush } = useHistory(store);
   const help = useRef<HTMLDialogElement>(null);
   const reset = useRef<HTMLDialogElement>(null);
-  function persist(v: Draft) {
-    save?.(v).then(
-      () => setFailed(false),
-      () => setFailed(true),
-    );
+  const [action, setAction] = useState<"product" | "all" | Draft>("product");
+  const label =
+    action === "product" ? "Limpar produto" : action === "all" ? "Limpar tudo" : "Restaurar";
+  function confirmChange(next: typeof action) {
+    setAction(next);
+    reset.current?.showModal();
+  }
+  function applyChange() {
+    const current = form.state.values;
+    flush(current);
+    const next =
+      action === "product" ? clearProduct(current) : action === "all" ? emptyDraft : action;
+    form.reset(next, { keepDefaultValues: true });
+    persist(next);
+    setActive(0);
+    reset.current?.close();
+    requestAnimationFrame(() => document.getElementById("purchase-price")?.focus());
   }
   const form = useForm({
     defaultValues: initial,
@@ -140,10 +153,12 @@ function Calculator({ initial, save }: { initial: Draft; save?: (v: Draft) => Pr
             </span>
             Precifica
           </div>
-          <div className="status" role="status">
-            {!failed && <CheckCheck />}
-            {failed ? "Não foi possível salvar" : "Salvo neste dispositivo"}
-          </div>
+          <History
+            items={items}
+            failed={failed}
+            flush={() => flush(form.state.values)}
+            restore={confirmChange}
+          />
           <button className="help" type="button" onClick={() => help.current?.showModal()}>
             <CircleHelp aria-label="Ajuda" />
             <span>Como funciona</span>
@@ -152,16 +167,7 @@ function Calculator({ initial, save }: { initial: Draft; save?: (v: Draft) => Pr
       </header>
       <main className="wrap">
         <section>
-          <div className="heading">
-            <h1>Calculadora de preço</h1>
-            <button className="clear" type="button" onClick={() => reset.current?.showModal()}>
-              <RotateCcw />
-              Limpar
-            </button>
-          </div>
-          <p className="subtitle">
-            Calcule o preço de venda e a margem de contribuição do seu produto.
-          </p>
+          <h1 className="sr-only">Calculadora de preço</h1>
           <form onSubmit={(e) => e.preventDefault()}>
             <div className="tabs">
               {tabs.map(([label, Icon], i) => (
@@ -220,6 +226,15 @@ function Calculator({ initial, save }: { initial: Draft; save?: (v: Draft) => Pr
                 </>
               )}
             </div>
+            <footer className="form-footer">
+              <button type="button" onClick={() => confirmChange("product")}>
+                <RotateCcw />
+                Limpar produto
+              </button>
+              <button type="button" onClick={() => confirmChange("all")}>
+                Limpar tudo
+              </button>
+            </footer>
           </form>
           <form.Subscribe selector={(s) => s.values}>
             {(values) => <Summary draft={values} />}
@@ -254,23 +269,22 @@ function Calculator({ initial, save }: { initial: Draft; save?: (v: Draft) => Pr
         </p>
         <p>Os dados ficam apenas neste navegador.</p>
       </dialog>
-      <dialog ref={reset}>
-        <h2>Limpar calculadora?</h2>
-        <p>Os dados deste produto, as taxas e os custos fixos serão apagados deste navegador.</p>
+      <dialog ref={reset} aria-labelledby="confirm-title">
+        <h2 id="confirm-title">{label}?</h2>
+        <p>
+          {action === "product"
+            ? "Apenas a aba Produto será limpa. Variáveis e fixos serão mantidos."
+            : action === "all"
+              ? "Todo o formulário será zerado, incluindo variáveis e fixos."
+              : "O cálculo selecionado substituirá o produto, as variáveis e os fixos atuais."}{" "}
+          O histórico será mantido.
+        </p>
         <div className="actions">
           <button type="button" onClick={() => reset.current?.close()}>
             Cancelar
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              form.reset(emptyDraft);
-              persist(emptyDraft);
-              setActive(0);
-              reset.current?.close();
-            }}
-          >
-            Limpar tudo
+          <button type="button" onClick={applyChange}>
+            {label}
           </button>
         </div>
       </dialog>
@@ -294,6 +308,7 @@ function Numeric({
       <span className="input">
         {!percent && <span>R$</span>}
         <input
+          id={title === "Preço de compra" ? "purchase-price" : undefined}
           inputMode="decimal"
           placeholder="0,00"
           aria-label={title}

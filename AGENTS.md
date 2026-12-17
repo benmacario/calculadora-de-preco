@@ -5,8 +5,9 @@ Calculadora para lojistas estimarem preço de venda unitário e margem de contri
 - React + TypeScript, TanStack Start/Router, Vite, Tailwind, Nitro. Form edita Produto, Variáveis e Fixos. Summary usa Table v9. Query inicializa a coleção DB em storage.ts só no navegador (localStorage, precifica-v1).
 - pricing.ts usa funções puras e decimal.js. Rateio = fixos / faturamento previsto. Arredonde só o preço final para cima. Contribuição antecede fixos. Cenários em tests e docs/tarefas/001.md.
 - Antes de implementar, siga [papéis e aprovações](docs/equipe.md). Design aprovado antes de Frontend, QA antes/depois, PM/CEO e Tech Lead para mudanças de regra.
+- Nunca envie direto à main. Use branch tipo/descricao, PR descrito, QA, revisão e autorização do Tech Lead, merge pelo responsável e tag SemVer em cada merge. Veja docs/equipe.md.
 - Node 24, pnpm 11. `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm test`, `pnpm check` (Biome e tipos), `pnpm build`. Não edite routeTree.gen.ts.
-- Vercel com preset TanStack Start, raiz do repositório, sem variáveis obrigatórias. Valide com `NITRO_PRESET=vercel pnpm build`. Próximo passo após conectar a Vercel é validar o rateio com lojistas.
+- Vercel com preset TanStack Start, raiz do repositório, sem variáveis obrigatórias. Valide com `NITRO_PRESET=vercel pnpm build`. Projeto price-calculator. Verifique o deploy do merge e valide o rateio com lojistas.
 
 ## Origem do projeto
 

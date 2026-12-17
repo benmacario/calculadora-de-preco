@@ -28,3 +28,10 @@ Crie docs/tarefas/<id>.md a partir de docs/tarefas/MODELO.md. Consulte registros
 4. **Contrato.** Para APIs consumidas pela interface, backend e frontend trocam propostas diretamente e ambos enviam seu parecer ao tech_lead. Ele resolve divergências técnicas com justificativa e registra o contrato acordado antes do código de integração. Inclua exemplos, tipos, validações, erros e compatibilidade. Para API sem interface, backend alinha com tech_lead. Reabra a discussão se o contrato mudar.
 5. **Implementação.** tech_lead verifica os pré-requisitos aplicáveis e distribui arquivos e responsabilidades. Cada executor entrega alterações, testes e riscos a qa e tech_lead. Não altere escopo, design, regra ou contrato unilateralmente.
 6. **Regressão.** qa repete os casos nas mesmas condições, executa a suíte existente e acrescenta testes para novas regras e falhas corrigidas. Compare cada diferença com o aceite e as decisões. Não substitua resultados anteriores para fazer testes passarem. Bloqueie a entrega se houver regressão, diferença sem justificativa, evidência ausente ou teste necessário pendente. Após correção, repita os testes e registre o resultado. tech_lead só encerra com parecer favorável de qa e critérios atendidos.
+
+## Entrega por pull request
+
+1. Parta da main atualizada e use uma branch por tarefa, por exemplo `feat/historico-local`, `fix/erro-de-rateio` ou `chore/atualizar-dependencias`. Nunca faça push direto na main nem publique uma branch de trabalho em produção.
+2. O responsável abre PR para main descrevendo objetivo, alterações, impacto, evidências de testes e limitações. Use o modelo do repositório.
+3. QA verifica a versão candidata e registra seu parecer. Em seguida, o Tech Lead revisa o código e autoriza explicitamente o responsável pelo merge daquela revisão. Mudanças posteriores exigem nova validação antes de integrar.
+4. O responsável confere o SHA aprovado e os checks exigidos, integra pelo PR e publica uma tag anotada vMAJOR.MINOR.PATCH no commit resultante de cada merge. Use SemVer, iniciando em v0.1.0 se não houver tags. Nunca mova tags existentes. Confirme o SHA na origem antes do deploy.
