@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { History } from "../History";
-import { clearProduct } from "../historyData";
-import { type Charge, type Draft, emptyDraft, valid } from "../pricing";
+import { type Change, confirmedChange } from "../historyData";
+import { type Charge, calculate, emptyDraft, valid } from "../pricing";
 import { Summary } from "../Summary";
 import { useDraft, useHistory } from "../storage";
 
@@ -37,10 +37,10 @@ function App() {
 function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
   const initial = store?.initial ?? emptyDraft;
   const [active, setActive] = useState(0);
-  const { failed, items, persist, flush } = useHistory(store);
+  const { failed, items, persist } = useHistory(store);
   const help = useRef<HTMLDialogElement>(null);
   const reset = useRef<HTMLDialogElement>(null);
-  const [action, setAction] = useState<"product" | "all" | Draft>("product");
+  const [action, setAction] = useState<Change>("product");
   const label =
     action === "product" ? "Limpar produto" : action === "all" ? "Limpar tudo" : "Restaurar";
   function confirmChange(next: typeof action) {
@@ -48,12 +48,9 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
     reset.current?.showModal();
   }
   function applyChange() {
-    const current = form.state.values;
-    flush(current);
-    const next =
-      action === "product" ? clearProduct(current) : action === "all" ? emptyDraft : action;
-    form.reset(next, { keepDefaultValues: true });
-    persist(next);
+    const { values, history } = confirmedChange(items, form.state.values, action);
+    form.reset(values, { keepDefaultValues: true });
+    persist(values, history);
     setActive(0);
     reset.current?.close();
     requestAnimationFrame(() => document.getElementById("purchase-price")?.focus());
@@ -153,12 +150,7 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
             </span>
             Precifica
           </div>
-          <History
-            items={items}
-            failed={failed}
-            flush={() => flush(form.state.values)}
-            restore={confirmChange}
-          />
+          <History items={items} failed={failed} restore={confirmChange} />
           <button className="help" type="button" onClick={() => help.current?.showModal()}>
             <CircleHelp aria-label="Ajuda" />
             <span>Como funciona</span>
@@ -276,8 +268,16 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
             ? "Apenas a aba Produto será limpa. Variáveis e fixos serão mantidos."
             : action === "all"
               ? "Todo o formulário será zerado, incluindo variáveis e fixos."
-              : "O cálculo selecionado substituirá o produto, as variáveis e os fixos atuais."}{" "}
-          O histórico será mantido.
+              : "O cálculo selecionado substituirá o rascunho atual, incluindo taxas e fixos. O rascunho não entrará no histórico."}{" "}
+          {typeof action === "string" && (
+            <form.Subscribe selector={(s) => s.values}>
+              {(values) =>
+                calculate(values).price
+                  ? "O cálculo atual ficará no histórico."
+                  : "O cálculo incompleto ou inválido não entrará no histórico."
+              }
+            </form.Subscribe>
+          )}
         </p>
         <div className="actions">
           <button type="button" onClick={() => reset.current?.close()}>

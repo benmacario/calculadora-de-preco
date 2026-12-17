@@ -1,7 +1,7 @@
 import { createCollection, localStorageCollectionOptions } from "@tanstack/react-db";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { remember, type Snapshot } from "./historyData";
+import { useRef, useState } from "react";
+import type { Snapshot } from "./historyData";
 import { type Draft, emptyDraft } from "./pricing";
 
 type Entry = { id: string; values: Draft; history?: Snapshot[] };
@@ -41,13 +41,12 @@ export function useDraft() {
 export function useHistory(store?: Awaited<ReturnType<typeof openDraft>>) {
   const [failed, setFailed] = useState(!store);
   const [items, setItems] = useState(store?.history ?? []);
-  const recent = useRef(items);
-  const timer = useRef<number | undefined>(undefined);
-  const pending = useRef<Draft | undefined>(undefined);
   const revision = useRef(0);
-  function write(values: Draft) {
+  // Salva rascunho e histórico na mesma transação da coleção local.
+  function persist(values: Draft, history: Snapshot[] = items) {
+    setItems(history);
     const id = ++revision.current;
-    store?.save(values, recent.current).then(
+    store?.save(values, history).then(
       () => {
         if (id === revision.current) setFailed(false);
       },
@@ -56,33 +55,5 @@ export function useHistory(store?: Awaited<ReturnType<typeof openDraft>>) {
       },
     );
   }
-  function flush(values: Draft) {
-    window.clearTimeout(timer.current);
-    pending.current = undefined;
-    const next = remember(recent.current, values);
-    if (next === recent.current) return;
-    recent.current = next;
-    setItems(next);
-    write(values);
-  }
-  function persist(values: Draft) {
-    write(values);
-    pending.current = values;
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => flush(values), 1000);
-  }
-  const onHide = useEffectEvent(() => {
-    if (pending.current) flush(pending.current);
-  });
-  useEffect(() => {
-    function beforeHide() {
-      onHide();
-    }
-    window.addEventListener("pagehide", beforeHide);
-    return () => {
-      window.removeEventListener("pagehide", beforeHide);
-      window.clearTimeout(timer.current);
-    };
-  }, []);
-  return { failed, items, persist, flush };
+  return { failed, items, persist };
 }

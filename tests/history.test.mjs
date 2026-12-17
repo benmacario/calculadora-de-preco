@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { clearProduct, remember } from "../src/historyData.ts";
+import { clearProduct, confirmedChange, remember } from "../src/historyData.ts";
 import { emptyDraft } from "../src/pricing.ts";
 
 const product = {
@@ -29,4 +29,22 @@ test("histórico descarta inválidos e mantém os últimos 30 cálculos distinto
   assert.equal(recent[0].draft.cost, "10");
   assert.equal(recent.filter((item) => item.draft.cost === "10").length, 1);
   assert.equal(remember(recent, product), recent);
+});
+test("ambas as limpezas arquivam apenas o cálculo final com suas despesas", () => {
+  const final = { ...product, cost: "25" };
+  for (const action of ["product", "all"]) {
+    const { values, history } = confirmedChange([], final, action);
+    assert.deepEqual(
+      history.map((item) => item.draft),
+      [final],
+    );
+    assert.deepEqual(values, action === "product" ? clearProduct(final) : emptyDraft);
+    assert.equal(confirmedChange(history, values, action).history, history);
+  }
+});
+test("restaurar substitui o rascunho sem arquivar ou reordenar", () => {
+  const items = remember([], product);
+  const result = confirmedChange(items, { ...product, cost: "40" }, items[0].draft);
+  assert.equal(result.history, items);
+  assert.deepEqual(result.values, product);
 });
