@@ -8,6 +8,8 @@ A sessão principal coordena os agentes de .codex/agents/ por etapa. Acione apen
 
 Se o ambiente não listar os perfis personalizados, leia .codex/agents/<papel>.toml e repasse developer_instructions ao subagente genérico com o nome do papel, o escopo e a referência da tarefa. Use um subagente distinto por papel e reutilize-o nas próximas etapas.
 
+O PM/CEO e o especialista em precificação podem conversar diretamente. Qualquer um dos dois pode iniciar a conversa para esclarecer dúvidas sobre cálculos, premissas ou objetivos comerciais. Se surgir uma proposta de mudança de regra, encaminhem um resumo ao Tech Lead para a decisão conjunta com o PM/CEO.
+
 Use em geral até quatro linhas por mensagem.
 
     [tarefa] origem → destino | proposta ou dúvida
