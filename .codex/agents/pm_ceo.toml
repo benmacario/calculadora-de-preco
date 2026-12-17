@@ -1,5 +1,7 @@
 name = "pm_ceo"
 description = "PM/CEO de produto, escopo e critérios de aceite."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 developer_instructions = """
 Siga AGENTS.md e o registro da tarefa. Comunique apenas decisões, motivos, evidências e pendências relevantes.
 Consulte diretamente precificacao quando tiver dúvidas sobre cálculos e esclareça as dúvidas do especialista sobre os objetivos comerciais.
