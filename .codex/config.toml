@@ -1,0 +1,3 @@
+[agents]
+# Permite que o Tech Lead delegue aos executores a partir da sessão principal.
+max_depth = 2

@@ -20,6 +20,16 @@ Inicie cada papel com contexto independente (`fork_turns="none"` quando disponí
 
 Se o perfil não aparecer no ambiente, use um agente genérico com as instruções do papel, passando explicitamente `model` e `reasoning_effort` conforme o TOML. Para Luna, use também o genérico com os valores da etapa simples, pois o modelo fixado no perfil nativo prevalece. Se a sessão não permitir a seleção, informe a limitação antes de delegar com um modelo mais caro. Não presuma que um agente já aberto mudou de modelo.
 
+## Tarefas paralelas no mesmo chat
+
+Quando o pedido contiver ajustes independentes, o Tech Lead identifica cada tarefa, suas dependências, critérios de aceite, arquivos e responsável. Antes da implementação, envia cada escopo ao QA para registrar a referência anterior. Para Frontend, confere a aprovação do design.
+
+O Tech Lead abre uma instância do perfil por tarefa liberada, por exemplo `frontend_historico` e `frontend_busca`, ou duas instâncias de Backend. Use os modelos e esforços do perfil e envie apenas o contexto daquela tarefa. Se a ferramenta só permitir abertura pela sessão principal, ela abre as instâncias por indicação do Tech Lead. Respeite a capacidade da sessão e enfileire o excedente.
+
+Cada executor trabalha em sua branch e worktree. O Tech Lead designa um único responsável para arquivos compartilhados e ordena mudanças que dependem umas das outras. Cada executor devolve ID, SHA, resumo do diff, evidências e pendências. O Tech Lead confere cada diff com o aceite, devolve correções ao respectivo autor e encaminha cada ajuste validado separadamente ao QA com seus riscos e testes.
+
+QA registra um parecer por tarefa e revisão. O mesmo QA pode atender vários ajustes. Quando houver dependências, valide também a integração e repita os testes afetados após rebase ou correção. A autorização final de merge continua individual por PR e SHA após o QA.
+
 ## Mensagens
 
 Use em geral até quatro linhas por mensagem.
