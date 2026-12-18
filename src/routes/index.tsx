@@ -7,6 +7,7 @@ import {
   Percent,
   Plus,
   RotateCcw,
+  Search,
   Store,
   Tag,
   Trash2,
@@ -157,7 +158,7 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
           </button>
         </div>
       </header>
-      <main className="wrap">
+      <main className="wrap workspace">
         <section>
           <h1 className="sr-only">Calculadora de preço</h1>
           <form onSubmit={(e) => e.preventDefault()}>
@@ -232,6 +233,25 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
             {(values) => <Summary draft={values} />}
           </form.Subscribe>
         </section>
+        <aside className="price-search" aria-labelledby="price-search-title">
+          <h2 id="price-search-title">Pesquisa de preços</h2>
+          <div className="price-search-empty">
+            <span className="price-search-icon">
+              <Search aria-hidden="true" />
+            </span>
+            <p>Nenhuma busca realizada</p>
+          </div>
+          <div className="price-search-notice">
+            <Info size={18} aria-hidden="true" />
+            <div>
+              <h3>Em breve</h3>
+              <p>Pesquise preços e fornecedores para comparar opções de compra.</p>
+            </div>
+          </div>
+          <button type="button" disabled>
+            Iniciar busca
+          </button>
+        </aside>
       </main>
       <dialog ref={help}>
         <button

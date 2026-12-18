@@ -1,6 +1,6 @@
 # Precifica
 
-Calculadora para lojistas estimarem preço de venda unitário e margem de contribuição. Única rota `/` em `src/routes/index.tsx`. Sem API. Direita reservada para futura pesquisa de fornecedores.
+Calculadora para lojistas estimarem preço de venda unitário e margem de contribuição. Única rota `/` em `src/routes/index.tsx`. Sem API. Painel de pesquisa à direita no desktop e abaixo do resumo no celular, com busca prevista para uma próxima etapa.
 
 - React + TypeScript, TanStack Start/Router, Vite, Tailwind, Nitro. Form edita Produto, Variáveis e Fixos. Summary usa Table v9. Query inicializa a coleção DB em storage.ts só no navegador (localStorage, precifica-v1).
 - pricing.ts usa funções puras e decimal.js. Rateio = fixos / faturamento previsto. Arredonde só o preço final para cima. Contribuição antecede fixos. Cenários em tests e docs/tarefas/001.md.

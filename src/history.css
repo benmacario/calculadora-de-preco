@@ -2,13 +2,13 @@
   margin-left: auto;
   padding: 9px 13px;
   border-radius: 12px;
-  background: #f5f3ff;
-  border: 1px solid #e8e3ff;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
   font-size: 13px;
-  color: #5134ae;
+  color: var(--accent);
 }
 .history-trigger:hover {
-  background: #ebe6ff;
+  background: #d9f5e8;
 }
 .history-trigger[data-failed="true"],
 .history-dialog [role="alert"] {
@@ -41,7 +41,7 @@
   outline-offset: -3px;
 }
 .history-dialog li button:hover {
-  background: #f7f6ff;
+  background: var(--accent-soft);
 }
 .history-dialog time {
   display: block;
@@ -51,7 +51,7 @@
   font-weight: 500;
 }
 .history-price {
-  color: var(--purple);
+  color: var(--accent);
   margin-left: auto;
   max-width: 45%;
 }
