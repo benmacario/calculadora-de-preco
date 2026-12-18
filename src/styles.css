@@ -3,11 +3,13 @@
 
 :root {
   font-family: "Manrope Variable", sans-serif;
-  color: #211d39;
-  background: #f6f6fc;
-  --purple: #6242d9;
-  --line: #e4e3ee;
-  --muted: #686780;
+  color: #172d26;
+  background: #f4f8f6;
+  --accent: #047857;
+  --accent-soft: #ecfdf5;
+  --accent-line: #c8e5d8;
+  --line: #dce7e1;
+  --muted: #53665e;
 }
 body {
   min-height: 100vh;
@@ -25,11 +27,11 @@ summary {
 }
 button:hover,
 summary:hover {
-  color: var(--purple);
+  color: var(--accent);
 }
 button:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #9882f4;
+  outline: 3px solid #10a77a;
   outline-offset: 2px;
 }
 button svg,
@@ -70,7 +72,7 @@ header {
   place-items: center;
   width: 37px;
   height: 37px;
-  background: #ff705e;
+  background: #047857;
   color: white;
   border-radius: 12px;
   transform: rotate(-7deg);
@@ -78,11 +80,68 @@ header {
 .help {
   border-left: 1px solid var(--line);
   padding-left: 24px;
-  color: #494361;
+  color: #345348;
 }
-section {
-  width: min(660px, 60%);
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
   padding: 32px 0 55px;
+}
+.price-search {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 28px);
+  box-shadow: 0 4px 14px #143a2e06;
+}
+.price-search-empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 42px 0;
+  text-align: center;
+  font-weight: 750;
+}
+.price-search-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.price-search-notice {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.price-search-notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+.price-search-notice h3 {
+  font-weight: 800;
+}
+.price-search-notice p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.price-search button:disabled {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  border-radius: 10px;
+  background: #e7eeea;
+  color: var(--muted);
+  cursor: not-allowed;
 }
 form {
   background: white;
@@ -90,8 +149,8 @@ form {
   border-radius: 20px;
   overflow: hidden;
   box-shadow:
-    0 4px 14px #34226106,
-    0 1px 3px #34226104;
+    0 4px 14px #143a2e06,
+    0 1px 3px #143a2e04;
 }
 .tabs {
   display: flex;
@@ -112,7 +171,7 @@ form {
 }
 .tabs button[aria-pressed="true"],
 .tabs button:hover {
-  color: var(--purple);
+  color: var(--accent);
 }
 .tabs button[aria-pressed="true"]:after {
   content: "";
@@ -122,7 +181,7 @@ form {
   width: 92%;
   height: 3px;
   border-radius: 5px;
-  background: var(--purple);
+  background: var(--accent);
 }
 .fields {
   display: grid;
@@ -139,7 +198,7 @@ label {
   display: block;
   font-weight: 700;
   font-size: 14px;
-  color: #38354b;
+  color: #294239;
   min-width: 0;
 }
 small {
@@ -150,7 +209,7 @@ small {
 .input,
 label > input {
   background: white;
-  border: 1px solid #dcdce8;
+  border: 1px solid #d3e1da;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -158,7 +217,7 @@ label > input {
   margin-top: 8px;
   padding: 0 14px;
   height: 48px;
-  box-shadow: 0 1px 3px #26204804;
+  box-shadow: 0 1px 3px #17352b04;
 }
 input {
   display: block;
@@ -170,7 +229,7 @@ input {
   height: 100%;
 }
 input::placeholder {
-  color: #9292a6;
+  color: #667b71;
   font-weight: 450;
 }
 .input span {
@@ -180,8 +239,8 @@ input::placeholder {
 }
 .input:focus-within,
 label > input:focus {
-  border-color: #785bea;
-  box-shadow: 0 0 0 3px #eeeaff;
+  border-color: #0b8b64;
+  box-shadow: 0 0 0 3px #d1fae5;
 }
 .invalid {
   color: #ac3040;
@@ -196,15 +255,15 @@ label > input:focus {
   font-weight: 500;
 }
 .hint svg {
-  color: #8066db;
+  color: var(--accent);
   margin-top: 1px;
   width: 16px;
 }
 .add {
-  color: var(--purple);
+  color: var(--accent);
   align-self: end;
   height: 48px;
-  background: #f6f4ff;
+  background: var(--accent-soft);
   border-radius: 10px;
 }
 .extra {
@@ -220,8 +279,8 @@ label > input:focus {
 .result {
   margin-top: 20px;
   border-radius: 20px;
-  background: linear-gradient(114deg, #4930af, #6041d2 63%, #7351df);
-  box-shadow: 0 7px 16px #42268913;
+  background: linear-gradient(114deg, #064e3b, #06634b 63%, #047857);
+  box-shadow: 0 7px 16px #124f3b19;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -234,7 +293,7 @@ label > input:focus {
   right: -20px;
   bottom: 0;
   width: 52%;
-  stroke: #e1d7ff42;
+  stroke: #bbf7d042;
   stroke-width: 1;
   fill: none;
   pointer-events: none;
@@ -255,10 +314,10 @@ label > input:focus {
   font-size: 14px;
   font-weight: 600;
   gap: 8px;
-  color: #faf8ff;
+  color: #f0fdf4;
 }
 .caption svg {
-  color: #ffb6a5;
+  color: #a7f3d0;
   width: 20px;
   height: 20px;
 }
@@ -296,7 +355,7 @@ summary,
   list-style: none;
 }
 summary:hover {
-  color: #ffded2;
+  color: #bbf7d0;
 }
 summary::-webkit-details-marker {
   display: none;
@@ -328,7 +387,7 @@ dialog {
   color: inherit;
 }
 dialog::backdrop {
-  background: #1a133d66;
+  background: #142e2566;
 }
 h2 {
   font-weight: 800;
@@ -348,14 +407,20 @@ dialog p {
   justify-content: flex-end;
 }
 .actions button:last-child {
-  background: var(--purple);
+  background: var(--accent);
   color: white;
   border-radius: 9px;
   padding: 10px 16px;
 }
-@media (max-width: 1060px) {
-  section {
-    width: min(100%, 660px);
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+@media (max-width: 820px) {
+  .workspace {
+    grid-template-columns: minmax(0, 660px);
+    justify-content: center;
   }
 }
 @media (max-width: 700px) {
@@ -384,7 +449,7 @@ dialog p {
   .help span {
     display: none;
   }
-  section {
+  .workspace {
     padding: 29px 0;
   }
   .tabs {
@@ -466,11 +531,11 @@ dialog p {
   justify-content: space-between;
   border-top: 1px solid var(--line);
   padding: 10px clamp(16px, 3vw, 30px);
-  background: #fcfbff;
+  background: #f8fbf9;
 }
 .form-footer button {
   min-height: 40px;
-  color: var(--purple);
+  color: var(--accent);
   font-size: 13px;
 }
 .form-footer button:last-child {
