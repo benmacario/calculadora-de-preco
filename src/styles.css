@@ -89,59 +89,54 @@ header {
   gap: 24px;
   padding: 32px 0 55px;
 }
-.price-search {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: clamp(16px, 3vw, 28px);
-  box-shadow: 0 4px 14px #143a2e06;
-}
-.price-search-empty {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  padding: 42px 0;
-  text-align: center;
-  font-weight: 750;
-}
-.price-search-icon {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.price-search-notice {
+.comparison-action {
   display: flex;
-  gap: 10px;
-  padding: 14px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  color: var(--accent);
-  border-radius: 12px;
-  font-size: 14px;
-}
-.price-search-notice svg {
-  flex: none;
-  margin-top: 2px;
-}
-.price-search-notice h3 {
-  font-weight: 800;
-}
-.price-search-notice p {
-  color: var(--muted);
-  margin-top: 4px;
-}
-.price-search button:disabled {
-  width: 100%;
-  min-height: 44px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 16px;
+}
+.comparison-action button:disabled {
+  min-height: 44px;
+  padding: 0 16px;
   border-radius: 10px;
   background: #e7eeea;
   color: var(--muted);
   cursor: not-allowed;
+}
+.comparison-action span {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.comparison-results h2 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.comparison-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 56px 12px;
+  text-align: center;
+}
+.comparison-empty h3 {
+  font-weight: 800;
+}
+.comparison-empty p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.comparison-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 4px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 form {
   background: white;
