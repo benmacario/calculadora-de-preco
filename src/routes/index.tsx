@@ -7,7 +7,6 @@ import {
   Percent,
   Plus,
   RotateCcw,
-  Search,
   Store,
   Tag,
   Trash2,
@@ -16,6 +15,7 @@ import {
 import { useRef, useState } from "react";
 import { History } from "../History";
 import { type Change, confirmedChange } from "../historyData";
+import { MarketplaceResults } from "../MarketplaceResults";
 import { type Charge, calculate, emptyDraft, unitFreight, valid, validUnitCount } from "../pricing";
 import { Summary } from "../Summary";
 import { useDraft, useHistory } from "../storage";
@@ -276,16 +276,7 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
             {(values) => <Summary draft={values} />}
           </form.Subscribe>
         </section>
-        <aside className="comparison-results" aria-labelledby="comparison-results-title">
-          <h2 id="comparison-results-title">Resultados da comparação</h2>
-          <div className="comparison-empty">
-            <span className="comparison-icon">
-              <Search aria-hidden="true" />
-            </span>
-            <h3>Nenhuma comparação realizada</h3>
-            <p>Os preços e fornecedores encontrados aparecerão aqui.</p>
-          </div>
-        </aside>
+        <MarketplaceResults comparison={{ status: "idle" }} currentQuery={null} />
       </main>
       <dialog ref={help}>
         <button
@@ -313,7 +304,7 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
           A margem de contribuição é o que sobra da venda após os custos do produto e as taxas. Ela
           cobre os fixos e o lucro. A estimativa depende das vendas reais.
         </p>
-        <p>Os dados ficam apenas neste navegador.</p>
+        <p>Os cálculos e o histórico ficam neste navegador.</p>
       </dialog>
       <dialog ref={reset} aria-labelledby="confirm-title">
         <h2 id="confirm-title">{label}?</h2>
