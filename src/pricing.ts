@@ -67,3 +67,23 @@ export function calculate(d: Draft) {
     profit: contribution.minus(share),
   };
 }
+
+export function validUnitCount(quantity: string) {
+  return /^0*[1-9][0-9]*$/.test(quantity);
+}
+
+export function unitFreight(total: string, quantity: string) {
+  if (!total || !quantity) return { error: "Informe o frete total e a quantidade." };
+  if (!valid(total)) return { error: "Informe um frete total válido em reais." };
+  if (!validUnitCount(quantity)) return { error: "Informe uma quantidade inteira maior que zero." };
+
+  const totalCents = BigInt(amount(total).mul(100).toFixed(0));
+  const units = BigInt(quantity);
+  const unitCents = (totalCents + units - 1n) / units;
+  const reais = unitCents / 100n;
+  const cents = String(unitCents % 100n).padStart(2, "0");
+  return {
+    value: `${reais},${cents}`,
+    rounded: totalCents % units !== 0n,
+  };
+}
