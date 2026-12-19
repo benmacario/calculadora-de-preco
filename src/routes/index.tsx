@@ -16,7 +16,7 @@ import {
 import { useRef, useState } from "react";
 import { History } from "../History";
 import { type Change, confirmedChange } from "../historyData";
-import { type Charge, calculate, emptyDraft, valid } from "../pricing";
+import { type Charge, calculate, emptyDraft, unitFreight, valid, validUnitCount } from "../pricing";
 import { Summary } from "../Summary";
 import { useDraft, useHistory } from "../storage";
 
@@ -38,9 +38,11 @@ function App() {
 function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
   const initial = store?.initial ?? emptyDraft;
   const [active, setActive] = useState(0);
+  const [freightOpen, setFreightOpen] = useState(false);
   const { failed, items, persist } = useHistory(store);
   const help = useRef<HTMLDialogElement>(null);
   const reset = useRef<HTMLDialogElement>(null);
+  const freightToggle = useRef<HTMLButtonElement>(null);
   const [action, setAction] = useState<Change>("product");
   const label =
     action === "product" ? "Limpar produto" : action === "all" ? "Limpar tudo" : "Restaurar";
@@ -53,6 +55,7 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
     form.reset(values, { keepDefaultValues: true });
     persist(values, history);
     setActive(0);
+    setFreightOpen(false);
     reset.current?.close();
     requestAnimationFrame(() => document.getElementById("purchase-price")?.focus());
   }
@@ -60,7 +63,7 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
     defaultValues: initial,
     listeners: { onChange: ({ formApi }) => persist(formApi.state.values) },
   });
-  function number(name: "cost" | "freight" | "bag" | "profit" | "revenue", title: string) {
+  function number(name: "cost" | "bag" | "profit" | "revenue", title: string) {
     return (
       <form.Field name={name}>
         {(field) => (
@@ -168,7 +171,10 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
                   type="button"
                   aria-pressed={active === i}
                   key={label}
-                  onClick={() => setActive(i)}
+                  onClick={() => {
+                    setActive(i);
+                    if (i !== 0) setFreightOpen(false);
+                  }}
                 >
                   <Icon />
                   {label}
@@ -191,7 +197,38 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
                     )}
                   </form.Field>
                   {number("cost", "Preço de compra")}
-                  {number("freight", "Frete por unidade")}
+                  <form.Field name="freight">
+                    {(field) => (
+                      <div className="freight-field">
+                        <Numeric
+                          title="Frete por unidade"
+                          value={field.state.value}
+                          change={field.handleChange}
+                        />
+                        <button
+                          className="freight-toggle"
+                          ref={freightToggle}
+                          type="button"
+                          aria-expanded={freightOpen}
+                          aria-controls="freight-calculator"
+                          onClick={() => setFreightOpen(!freightOpen)}
+                        >
+                          {freightOpen ? "Fechar cálculo de frete" : "Calcular pelo frete total"}
+                        </button>
+                        <div id="freight-calculator" hidden={!freightOpen}>
+                          {freightOpen && (
+                            <FreightCalculator
+                              apply={(value) => {
+                                field.handleChange(value);
+                                setFreightOpen(false);
+                                freightToggle.current?.focus();
+                              }}
+                            />
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </form.Field>
                   {number("bag", "Sacola por unidade")}
                   {number("profit", "Lucro desejado")}
                   <p className="hint">
@@ -306,6 +343,50 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
         </div>
       </dialog>
     </>
+  );
+}
+function FreightCalculator({ apply }: { apply: (value: string) => void }) {
+  const [total, setTotal] = useState("");
+  const [quantity, setQuantity] = useState("1");
+  const { value, rounded, error } = unitFreight(total, quantity);
+  const validQuantity = validUnitCount(quantity);
+
+  return (
+    <div className="freight-calculator">
+      <Numeric title="Frete total" value={total} change={setTotal} />
+      <label>
+        Quantidade de unidades
+        <input
+          inputMode="numeric"
+          aria-invalid={!validQuantity}
+          aria-describedby={!validQuantity ? "freight-preview" : undefined}
+          value={quantity}
+          onChange={(e) => setQuantity(e.target.value)}
+        />
+      </label>
+      <div className="freight-preview" id="freight-preview" role="status">
+        {value !== undefined ? (
+          <>
+            <p>Prévia de R$ {value} por unidade</p>
+            {rounded && (
+              <small>Valor arredondado para cima ao centavo para cobrir o frete total.</small>
+            )}
+          </>
+        ) : (
+          <p className={total && error ? "invalid" : undefined}>{error}</p>
+        )}
+      </div>
+      <button
+        className="freight-apply"
+        type="button"
+        disabled={value === undefined}
+        onClick={() => {
+          if (value !== undefined) apply(value);
+        }}
+      >
+        Usar valor
+      </button>
+    </div>
   );
 }
 function Numeric({

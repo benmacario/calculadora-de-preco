@@ -240,6 +240,53 @@ label > input:focus {
 .invalid {
   color: #ac3040;
 }
+.freight-field {
+  min-width: 0;
+}
+.freight-toggle {
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 13px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.freight-calculator {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.freight-preview {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.freight-preview p {
+  font-weight: 700;
+}
+.freight-preview small {
+  display: block;
+  margin-top: 4px;
+}
+.freight-apply {
+  min-height: 44px;
+  border-radius: 9px;
+  padding: 8px;
+  background: var(--accent);
+  color: white;
+}
+.freight-apply:hover:not(:disabled) {
+  background: #06634b;
+  color: white;
+}
+.freight-apply:disabled {
+  background: #e7eeea;
+  color: var(--muted);
+  cursor: not-allowed;
+}
 .hint {
   display: flex;
   gap: 8px;
