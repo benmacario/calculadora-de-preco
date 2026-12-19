@@ -229,28 +229,25 @@ function Calculator({ store }: { store: ReturnType<typeof useDraft>["data"] }) {
               </button>
             </footer>
           </form>
+          <div className="comparison-action">
+            <button type="button" aria-describedby="comparison-availability" disabled>
+              Iniciar comparação
+            </button>
+            <span id="comparison-availability">Em breve</span>
+          </div>
           <form.Subscribe selector={(s) => s.values}>
             {(values) => <Summary draft={values} />}
           </form.Subscribe>
         </section>
-        <aside className="price-search" aria-labelledby="price-search-title">
-          <h2 id="price-search-title">Pesquisa de preços</h2>
-          <div className="price-search-empty">
-            <span className="price-search-icon">
+        <aside className="comparison-results" aria-labelledby="comparison-results-title">
+          <h2 id="comparison-results-title">Resultados da comparação</h2>
+          <div className="comparison-empty">
+            <span className="comparison-icon">
               <Search aria-hidden="true" />
             </span>
-            <p>Nenhuma busca realizada</p>
+            <h3>Nenhuma comparação realizada</h3>
+            <p>Os preços e fornecedores encontrados aparecerão aqui.</p>
           </div>
-          <div className="price-search-notice">
-            <Info size={18} aria-hidden="true" />
-            <div>
-              <h3>Em breve</h3>
-              <p>Pesquise preços e fornecedores para comparar opções de compra.</p>
-            </div>
-          </div>
-          <button type="button" disabled>
-            Iniciar busca
-          </button>
         </aside>
       </main>
       <dialog ref={help}>
