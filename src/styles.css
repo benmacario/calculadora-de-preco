@@ -109,6 +109,9 @@ header {
   font-size: 13px;
   font-weight: 700;
 }
+.comparison-results {
+  overflow-wrap: anywhere;
+}
 .comparison-results h2 {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
@@ -126,6 +129,84 @@ header {
 .comparison-empty p {
   color: var(--muted);
   font-size: 14px;
+}
+.comparison-status {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.comparison-status b {
+  color: #172d26;
+}
+.comparison-notice {
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff5df;
+  color: #684813;
+}
+.comparison-retry {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+}
+.comparison-retry:hover {
+  background: #06634b;
+  color: white;
+}
+.comparison-offers {
+  display: grid;
+  gap: 12px;
+}
+.comparison-offer {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.comparison-offer h3 {
+  font-size: 15px;
+  font-weight: 750;
+}
+.comparison-offer-source {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.comparison-offer-price {
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 800;
+}
+.comparison-offer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.comparison-offer a:focus-visible {
+  outline: 3px solid #10a77a;
+  outline-offset: 2px;
+}
+.comparison-offer a svg {
+  width: 16px;
+  height: 16px;
+}
+.comparison-footnote {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
 }
 .comparison-icon {
   display: grid;
